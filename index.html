@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f2ead9">
+  <meta name="description" content="成语消消乐：在 48 个汉字中选出四字，拼成 12 则成语，点击已消除的成语阅读释义与典故。">
+  <title>成语消消乐 · 四字成趣</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="view-home">
+  <a class="skip-link" href="#board">跳到棋盘</a>
+
+  <div class="page-wash" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+  <div class="side-script side-script--left" aria-hidden="true">四字成趣</div>
+  <div class="side-script side-script--right" aria-hidden="true">以文会友</div>
+
+  <header class="site-header">
+    <a class="brand" id="brandLink" href="#" aria-label="回到成语消消乐首页">
+      <span class="brand-seal" aria-hidden="true">成</span>
+      <span class="brand-copy">
+        <strong>成语消消乐</strong>
+        <small>四字成趣 · 以文会友</small>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <button class="round-btn" id="homeBtn" type="button" aria-label="返回首页" title="返回首页" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m4 10 8-6 8 6"></path>
+          <path d="M6.5 9v10h11V9"></path>
+          <path d="M10 19v-5h4v5"></path>
+        </svg>
+      </button>
+      <button class="round-btn" id="helpBtn" type="button" aria-label="查看玩法" title="玩法">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M9.6 9a2.5 2.5 0 1 1 3.5 2.3c-.7.35-1.1.9-1.1 1.7v.4"></path>
+          <path d="M12 17.2h.01"></path>
+        </svg>
+      </button>
+      <button class="round-btn" id="soundBtn" type="button" aria-label="关闭音效" aria-pressed="true" title="音效">
+        <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"></path>
+          <path d="M15.2 9.2a4 4 0 0 1 0 5.6"></path>
+          <path d="M17.7 6.8a7.4 7.4 0 0 1 0 10.4"></path>
+        </svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"></path>
+          <path d="m16 9.5 4 5"></path>
+          <path d="m20 9.5-4 5"></path>
+        </svg>
+      </button>
+      <button class="round-btn" id="recordsBtn" type="button" aria-label="查看成语记录" title="成语记录">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 4.5h12.5A1.5 1.5 0 0 1 19 6v13H6.5A1.5 1.5 0 0 1 5 17.5z"></path>
+          <path d="M5 17.5A1.5 1.5 0 0 1 6.5 16H19"></path>
+          <path d="M8.5 8h6"></path>
+          <path d="M8.5 11h4.5"></path>
+        </svg>
+      </button>
+      <button class="round-btn" id="restartBtn" type="button" aria-label="重新开局" title="重新开局" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 11a8 8 0 1 0-2.3 6.1"></path>
+          <path d="M20 5.5V11h-5.5"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="pageTitle">
+      <p class="eyebrow"><span></span>一局十二成语 · 四十八字<span></span></p>
+      <h1 id="pageTitle">成语<span class="title-mark">消消乐</span></h1>
+      <p class="hero-copy">从字海里挑出四枚汉字，<em>不限顺序</em>，拼成一则成语。</p>
+    </section>
+
+    <section class="home-view" id="homeView" aria-labelledby="homeTitle">
+      <div class="home-card">
+        <span class="corner corner--tl" aria-hidden="true"></span>
+        <span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span>
+        <span class="corner corner--br" aria-hidden="true"></span>
+
+        <span class="home-orbit" aria-hidden="true">十二则</span>
+        <div class="home-seal" aria-hidden="true">始</div>
+
+        <p class="home-kicker">一局十二则 · 字字有来历</p>
+        <h2 id="homeTitle">四十八字，十二则成语</h2>
+        <p class="home-copy">
+          词库收录全部 <strong id="homeIdiomCount">45,776</strong> 则四字成语，按新闻语料词频加权抽取。
+          点选四字，顺序不限；消去的成语，会收进你的记录。
+        </p>
+
+        <div class="home-glyphs" aria-hidden="true">
+          <span>成</span><span class="is-lit">语</span><span>之</span><span>趣</span>
+        </div>
+
+        <div class="difficulty-picker" id="difficultyPicker">
+          <div class="difficulty-head">
+            <span class="difficulty-label">选择难度</span>
+            <span class="difficulty-value">
+              <strong id="difficultyName">标准</strong>
+              <b id="difficultyMultiplier">×1.0</b>
+            </span>
+          </div>
+          <input
+            class="difficulty-range"
+            id="difficultyRange"
+            type="range"
+            min="1"
+            max="5"
+            step="1"
+            value="3"
+            aria-label="选择难度，标准，得分倍率 1.0"
+          >
+          <div class="difficulty-ticks" aria-hidden="true">
+            <span>轻松</span>
+            <span>闲适</span>
+            <span>标准</span>
+            <span>挑战</span>
+            <span>大师</span>
+          </div>
+          <p class="difficulty-description" id="difficultyDescription">均衡词频 · 得分 ×1.0</p>
+        </div>
+
+        <div class="home-actions">
+          <button class="btn btn--primary btn--large" id="startBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"></path></svg>
+            <span id="startBtnLabel">开始游戏</span>
+          </button>
+          <button class="btn btn--ghost btn--large" id="homeRecordsBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 4.5h12.5A1.5 1.5 0 0 1 19 6v13H6.5A1.5 1.5 0 0 1 5 17.5z"></path>
+              <path d="M5 17.5A1.5 1.5 0 0 1 6.5 16H19"></path>
+              <path d="M8.5 8h6"></path>
+            </svg>
+            <span>成语记录</span>
+            <b class="action-count" id="homeRecordCount">0</b>
+          </button>
+        </div>
+
+        <div class="home-stats">
+          <div><strong id="homeIdiomStat">45,776</strong><span>四字成语</span></div>
+          <div><strong>12</strong><span>每局成语</span></div>
+          <div><strong>48</strong><span>棋盘汉字</span></div>
+          <div><strong id="homeCollected">0</strong><span>已收录</span></div>
+        </div>
+
+        <div class="home-best" id="homeBest">
+          <span class="home-best-seal" aria-hidden="true">榜</span>
+          <span class="home-best-label">历史最高分</span>
+          <strong id="homeBestScore">—</strong>
+          <span class="home-best-note" id="homeBestNote">完成一局后记录</span>
+        </div>
+
+        <p class="home-note">
+          <span class="home-note-dot" aria-hidden="true"></span>
+          按新闻语料词频加权 · 近 30 局不重复 · 长尾成语也有机会
+        </p>
+      </div>
+    </section>
+
+    <div class="game-view" id="gameView" hidden>
+      <section class="hud" aria-label="对局信息">
+        <div class="hud-block hud-block--score">
+          <span class="hud-label">得分 <b class="hud-multiplier" id="hudMultiplier">×1.0</b></span>
+          <strong class="hud-value" id="scoreValue">000</strong>
+        </div>
+
+        <div class="hud-progress">
+          <div class="hud-progress-top">
+            <span class="hud-label">本局进度</span>
+            <span class="hud-count"><strong id="solvedValue">0</strong><span>/ 12</span></span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="已消除成语" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="progressTrack">
+            <span class="progress-fill" id="progressFill"></span>
+          </div>
+        </div>
+
+        <div class="hud-block hud-block--time">
+          <span class="hud-label">用时</span>
+          <strong class="hud-value hud-value--time" id="timerValue">00:00</strong>
+        </div>
+
+        <div class="hud-actions">
+          <button class="hint-button" id="hintBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9.2 18h5.6"></path>
+              <path d="M10 21h4"></path>
+              <path d="M8.2 14.6a6 6 0 1 1 7.6 0c-.9.7-1.3 1.4-1.3 2.4h-5c0-1-.4-1.7-1.3-2.4Z"></path>
+            </svg>
+            <span>提示</span>
+            <b id="hintCount">3</b>
+          </button>
+          <button class="surrender-button" id="surrenderBtn" type="button" aria-label="投降并查看答案">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 21V4"></path>
+              <path d="M6 4h10l-2 4 2 4H6"></path>
+            </svg>
+            <span>投降</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="play-area" aria-label="游戏区">
+        <div class="board-frame">
+          <span class="corner corner--tl" aria-hidden="true"></span>
+          <span class="corner corner--tr" aria-hidden="true"></span>
+          <span class="corner corner--bl" aria-hidden="true"></span>
+          <span class="corner corner--br" aria-hidden="true"></span>
+
+          <div class="board-top">
+            <div class="board-instruction">
+              <span class="tiny-seal" aria-hidden="true">选</span>
+              <span>点选四字，组成成语</span>
+            </div>
+            <div class="combo-badge" id="comboBadge" hidden>
+              <span>连击</span><strong id="comboValue">×2</strong>
+            </div>
+          </div>
+
+          <div class="board" id="board" role="group" aria-label="48 个汉字棋盘"></div>
+
+          <div class="hint-strip" id="hintStrip" hidden>
+            <span class="hint-strip-mark" aria-hidden="true">引</span>
+            <p id="hintText"></p>
+            <button type="button" class="hint-strip-close" id="hintClose" aria-label="收起提示">×</button>
+          </div>
+
+          <div class="board-bottom">
+            <p class="selection-status" id="selectionStatus">
+              已选 <strong>0</strong> / 4
+            </p>
+            <div class="board-bottom-right">
+              <span class="board-tip">顺序不限，四字即成</span>
+              <button class="clear-button" id="clearBtn" type="button" disabled>清空</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="solved-section" aria-labelledby="solvedTitle">
+        <div class="section-heading">
+          <div class="section-heading-main">
+            <span class="section-seal" aria-hidden="true">录</span>
+            <div>
+              <h2 id="solvedTitle">已消除</h2>
+              <p>点击成语，翻开它的释义与典故</p>
+            </div>
+          </div>
+          <span class="solved-counter" id="solvedCounter">0 / 12</span>
+        </div>
+        <div class="solved-grid" id="solvedGrid"></div>
+      </section>
+
+      <section class="answer-section" id="answerSection" aria-labelledby="answerTitle" hidden>
+        <div class="section-heading">
+          <div class="section-heading-main">
+            <span class="section-seal answer-seal" aria-hidden="true">答</span>
+            <div>
+              <h2 id="answerTitle">本局答案</h2>
+              <p>已投降 · 十二则成语全部揭晓，点击可查看典故</p>
+            </div>
+          </div>
+          <span class="answer-counter" id="answerCounter">0 / 12 已消除</span>
+        </div>
+        <div class="answer-grid" id="answerGrid"></div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <p><span class="footer-seal" aria-hidden="true">雅</span> 成语数据来自 <a href="https://github.com/mapull/chinese-dictionary" target="_blank" rel="noopener noreferrer">mapull/chinese-dictionary</a> · 词频来自公开新闻语料</p>
+      <p class="footer-actions">
+        <button type="button" id="footerHelpBtn">玩法</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" id="footerRecordsBtn">成语记录</button>
+        <span aria-hidden="true">·</span>
+        <span>键盘亦可操作 · <kbd>Esc</kbd> 关闭弹窗</span>
+      </p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="live-region sr-only" id="liveRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-backdrop" id="overlayBackdrop"></div>
+    <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
