@@ -30,6 +30,8 @@
   const ROW_SIZE = 8;
   const MAX_HINTS = 3;
   const RECENT_GAMES_LIMIT = 30;
+  const SPEED_BONUS_MAX = 100;
+  const SPEED_BONUS_DECAY_PER_SECOND = 6;
 
   const DIFFICULTIES = [
     {
@@ -164,6 +166,10 @@
     timerStart: 0,
     timerRunning: false,
     timerId: null,
+    lastClearElapsed: 0,
+    lastIntervalMs: 0,
+    lastSpeedBonus: 0,
+    lastSpeedPoints: 0,
     hintTileIndex: -1,
     hintTimeout: null,
     hintRequest: 0,
@@ -243,6 +249,17 @@
     const minutes = Math.floor(totalSeconds / 60);
     const seconds = totalSeconds % 60;
     return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  }
+
+  function speedBonusFor(intervalMs) {
+    const seconds = Math.max(0, intervalMs / 1000);
+    return {
+      seconds,
+      bonus: Math.max(
+        0,
+        Math.round(SPEED_BONUS_MAX - seconds * SPEED_BONUS_DECAY_PER_SECOND)
+      ),
+    };
   }
 
   function formatRecordDate(timestamp) {
@@ -784,6 +801,10 @@
     state.elapsed = 0;
     state.timerRunning = false;
     state.timerStart = 0;
+    state.lastClearElapsed = 0;
+    state.lastIntervalMs = 0;
+    state.lastSpeedBonus = 0;
+    state.lastSpeedPoints = 0;
     window.clearInterval(state.timerId);
     state.timerId = null;
     state.hintTileIndex = -1;
@@ -981,9 +1002,19 @@
   function completeIdiom(idiomIndex, selectedTiles) {
     state.combo += 1;
     state.maxCombo = Math.max(state.maxCombo, state.combo);
-    const rawGain = 100 + Math.max(0, state.combo - 1) * 30;
-    const multiplier = difficultyAt(state.gameDifficulty).multiplier;
-    const gained = Math.round(rawGain * multiplier);
+
+    const clearElapsed = getElapsed();
+    const intervalMs = Math.max(0, clearElapsed - state.lastClearElapsed);
+    state.lastClearElapsed = clearElapsed;
+    const speed = speedBonusFor(intervalMs);
+    const difficultyMultiplier = difficultyAt(state.gameDifficulty).multiplier;
+    const comboBonus = Math.max(0, state.combo - 1) * 30;
+    const basePoints = Math.round((100 + comboBonus) * difficultyMultiplier);
+    const speedPoints = Math.round(speed.bonus * difficultyMultiplier);
+    const gained = basePoints + speedPoints;
+    state.lastIntervalMs = intervalMs;
+    state.lastSpeedBonus = speed.bonus;
+    state.lastSpeedPoints = speedPoints;
     state.score += gained;
 
     const idiom = state.idioms[idiomIndex];
@@ -1009,14 +1040,14 @@
     // 四枚棋子已经禁用，剩余棋子可立即继续点选。
     state.busy = solvedNumber === TOTAL_BOARD_IDIOMS;
     hideHintStrip();
-    spawnScoreFloat(selectedTiles, gained);
+    spawnScoreFloat(selectedTiles, gained, speedPoints, speed.seconds);
     Sound.match(state.combo);
     updateHud(gained);
     updateSelectionStatus();
     renderSolvedGrid(solvedNumber - 1);
 
     announce(
-      `消得成语「${idiom.word}」，加 ${gained} 分。已消除 ${solvedNumber} 则，共十二则。`
+      `消得成语「${idiom.word}」，加 ${gained} 分，其中速度奖励 ${speedPoints} 分。已消除 ${solvedNumber} 则，共十二则。`
     );
 
     window.setTimeout(() => {
@@ -1425,7 +1456,7 @@
     }
   }
 
-  function spawnScoreFloat(selectedTiles, gained) {
+  function spawnScoreFloat(selectedTiles, gained, speedPoints, seconds) {
     const rects = selectedTiles
       .map((tile) => tile.element.getBoundingClientRect())
       .filter(Boolean);
@@ -1440,7 +1471,9 @@
 
     const float = document.createElement("span");
     float.className = "score-float";
-    float.textContent = `+${gained}`;
+    float.innerHTML =
+      `+${gained}` +
+      `<small>用时 ${seconds.toFixed(1)} 秒 · 速度奖励 +${speedPoints}</small>`;
     float.style.left = `${centerX}px`;
     float.style.top = `${centerY}px`;
     document.body.appendChild(float);
@@ -1932,7 +1965,7 @@
           <span class="help-step-no">四</span>
           <div>
             <h3>连击与提示</h3>
-            <p>连续消对会累积连击。每局有三次提示：点亮一个汉字，并给出对应成语的释义线索。如果仍然没有头绪，可以点击提示旁的「投降」，查看全部十二则答案；投降后本局不计入最高分。</p>
+            <p>每次消除的间隔越短，速度奖励越高；连续消对也会累积连击。每局有三次提示：点亮一个汉字，并给出对应成语的释义线索。如果仍然没有头绪，可以点击提示旁的「投降」，查看全部十二则答案；投降后本局不计入最高分。</p>
           </div>
         </div>
         <div class="help-step">
@@ -2246,6 +2279,7 @@
           selected: state.selected.length,
           hints: state.hints,
           score: state.score,
+          combo: state.combo,
           started: state.started,
           records: records.size,
           recordsTotal,
@@ -2256,6 +2290,9 @@
           multiplier: difficultyAt(state.gameDifficulty).multiplier,
           surrendered: state.surrendered,
           bestScore: state.bestScore,
+          lastIntervalMs: state.lastIntervalMs,
+          lastSpeedBonus: state.lastSpeedBonus,
+          lastSpeedPoints: state.lastSpeedPoints,
         }),
         getRecent: () => state.recentGames.map((group) => group.slice()),
         newGame: () => startGame(),
